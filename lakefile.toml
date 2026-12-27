@@ -1,0 +1,41 @@
+name = "NoAronszajn"
+version = "1.0.0"
+description = "From a Vopěnka cardinal, a model of ZFC in which no regular cardinal above ω₁ carries an Aronszajn tree"
+keywords = ["set theory", "tree property", "Aronszajn trees", "forcing", "large cardinals"]
+license = "Apache-2.0"
+defaultTargets = ["NoAronszajn", "Challenge", "Solution"]
+testDriver = "NoAronszajnTests"
+
+[leanOptions]
+autoImplicit = false
+
+# Mathlib, at the commit of its release tag v4.37.0. The same commit is pinned by Tau Ceti below.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+# Tau Ceti, at a commit which carries one of its tags. Only the proof uses it, not the statement.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "b31dc62b2a489c8c1f7904e3002eea3556927c88"
+
+# The proof: NoAronszajn/Statement.lean has the definitions of the statement, and the folders are the parts of the
+# development.
+[[lean_lib]]
+name = "NoAronszajn"
+
+# The statement alone, with its definitions and with `sorry` in place of the proof.
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+# The same statement with the proof.
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+# Theorems about the definitions of the statement; the main theorem does not use them. Built by `lake test`.
+[[lean_lib]]
+name = "NoAronszajnTests"

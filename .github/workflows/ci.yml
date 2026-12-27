@@ -1,0 +1,63 @@
+# Adapted from the workflow of the Palomar template (https://github.com/PalomarRegistry/PalomarTemplate, Apache License 2.0).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  form:
+    name: Check source files, metadata and licence
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Module headers and lengths of the Lean files
+        run: python3 scripts/check-lean-sources.py
+      - name: Metadata
+        run: ruby scripts/validate-formalization.rb
+      - name: The licence is the unchanged text of the Apache License 2.0
+        run: echo "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  LICENSE" | sha256sum --check
+
+  build:
+    name: Build and test with Lean
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          build: true
+          test: true
+
+  comparator:
+    name: Compare the statement with the proof
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          build: false
+      - name: Install bubblewrap for the sandbox of lake comparator
+        # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor, which `bwrap` needs; the runner is disposable.
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run lake comparator
+        run: ./scripts/verify-comparator.sh

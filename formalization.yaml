@@ -1,0 +1,299 @@
+version: "v0.4"
+
+project:
+  name: "The tree property at every regular cardinal above ω₁"
+  description: |-
+    Suppose there is a Vopěnka cardinal T. Then there is a countable transitive model of ZFC in which every regular cardinal κ greater than ω₁ has the tree property. Thus every tree of height κ whose levels have cardinality less than κ has a cofinal branch. The same model works for all such κ.
+
+    The conditions of the forcing are small complete Boolean algebras. A condition of length a settles the tree requirement through a, and extensions add no subsets of a over that algebra. The principal preservation argument shows that fewer than T dense sets can be decided in the algebra of one condition. This keeps T regular. Choose witnesses for all closed Skolem terms before choosing an ultrafilter. A least rank argument gives an externally well-founded elementary substructure of the quotient. Its collapse is the required set.
+
+    In the hypothesis, T is inaccessible and every family of T structures of size less than T for a common first-order language of size less than T admits an elementary embedding between two distinct indices. The theorem uses membership on a transitive ZFSet. A second statement only asks for a structure satisfying the same internal sentences.
+  authors: ["Calchas"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Calchas"]
+
+classification:
+  arxiv: [math.LO]
+  msc2020: ["03E35", "03E55", "03E05", "03E40"]
+
+sources:
+  - title: "From a Vopěnka cardinal, a model of ZFC in which every regular cardinal above ω₁ has the tree property"
+    type: original-proof
+    location: "theorems countableTransitiveModel and noAronszajnTrees in Solution.lean"
+    relationship: other
+    note: "Both theorems follow from the countable well-founded model. Its collapse is TreeProperty.transitiveModel_of_vopenka in NoAronszajn/Conclusion/MainTheorem.lean. Priority is unknown."
+  - title: "The tree property on long intervals of regular cardinals"
+    authors: ["James Cummings", "Yair Hayut", "Menachem Magidor", "Itay Neeman", "Dima Sinapova", "Spencer Unger"]
+    id: "arXiv:2505.08118"
+    type: paper
+    location: "https://arxiv.org/abs/2505.08118v1, May 2025, pp. 1-2, Theorem 1.1"
+    relationship: background
+    note: "Theorem 1.1 treats the regular cardinals in [ℵ₂, ℵ_{ω²+3}] and makes ℵ_{ω²} a strong limit. The introduction attributes the question about all regular cardinals above ω₁ to Foreman and Magidor."
+  - title: "The tree property at successors of singular cardinals"
+    authors: ["Menachem Magidor", "Saharon Shelah"]
+    id: "arXiv:math/9501220"
+    type: paper
+    location: "Archive for Mathematical Logic 35 (1996), 385-404, https://doi.org/10.1007/s001530050052"
+    relationship: other
+    note: "The proof uses the method of narrowing a system and then obtaining a branch at the successor of a singular cardinal. The paper supplies the method. No theorem from it is assumed or submitted for comparison."
+  - title: "The tree property"
+    authors: ["James Cummings", "Matthew Foreman"]
+    type: paper
+    location: "Advances in Mathematics 133 (1998), 1-32, https://doi.org/10.1006/aima.1997.1680"
+    relationship: other
+    note: "The iteration uses the Mitchell forcing method developed in this paper for the regular cardinals ℵₙ with 2 ≤ n < ω. The present construction changes the dependence among the coordinates. No theorem of the paper is a comparison target or an axiom."
+  - title: "Aronszajn trees and the independence of the transfer property"
+    authors: ["William Mitchell"]
+    type: paper
+    location: "Annals of Mathematical Logic 5 (1972), 21-46, https://doi.org/10.1016/0003-4843(72)90017-4"
+    relationship: background
+    note: "The forcing for the tree property at ℵ₂. Cited for historical context through the subsequent literature."
+  - title: "Aronszajn trees on ℵ₂ and ℵ₃"
+    authors: ["Uri Abraham"]
+    type: paper
+    location: "Annals of Pure and Applied Logic 24 (1983), 213-230, https://doi.org/10.1016/0168-0072(83)90006-4"
+    relationship: background
+    note: "The simultaneous tree property at ℵ₂ and ℵ₃. Cited through the subsequent literature."
+  - title: "The tree property at ℵ_{ω+1}"
+    authors: ["Dima Sinapova"]
+    type: paper
+    location: "Journal of Symbolic Logic 77 (2012), 279-290, https://doi.org/10.2178/jsl/1327068703"
+    relationship: background
+    note: "The tree property at the successor of the first singular cardinal."
+  - title: "The tree property up to ℵ_{ω+1}"
+    authors: ["Itay Neeman"]
+    type: paper
+    location: "Journal of Symbolic Logic 79 (2014), 429-459, https://doi.org/10.1017/jsl.2013.25"
+    relationship: background
+    note: "The regular cardinals in the interval from ℵ₂ through ℵ_{ω+1}."
+  - title: "The tree property below ℵ_{ω·2}"
+    authors: ["Spencer Unger"]
+    type: paper
+    location: "Annals of Pure and Applied Logic 167 (2016), 247-261, https://doi.org/10.1016/j.apal.2015.12.001"
+    relationship: background
+    note: "The regular cardinals from ℵ₂ up to ℵ_{ω·2}."
+  - title: "The tree property up to ℵ_{ω²}"
+    authors: ["Yair Hayut"]
+    id: "arXiv:1605.06271"
+    type: paper
+    location: "https://arxiv.org/abs/1605.06271v5 (withdrawal notice, 5 February 2020)"
+    relationship: background
+    note: "Withdrawn by the author, who identifies an error in the proof of Lemma 31. Included solely as a historical caution. No result from this preprint is assumed."
+  - title: "The tree property on a countable segment of successors of singular cardinals"
+    authors: ["Mohammad Golshani", "Yair Hayut"]
+    id: "arXiv:1512.02792"
+    type: paper
+    location: "Fundamenta Mathematicae 240 (2018), 199-204, https://doi.org/10.4064/fm195-3-2017"
+    relationship: background
+    note: "A countable segment of successors of singular cardinals."
+  - title: "The tree property at all regular even cardinals"
+    authors: ["Mohammad Golshani"]
+    id: "arXiv:1704.04575"
+    type: paper
+    location: "https://arxiv.org/abs/1704.04575"
+    relationship: background
+    note: "A simultaneous result at regular cardinals of even index."
+  - title: "Definable tree property for uncountable regular cardinals"
+    authors: ["Mohammad Golshani", "Mostafa Mirabi"]
+    id: "arXiv:1608.06727"
+    type: paper
+    location: "https://arxiv.org/abs/1608.06727"
+    relationship: background
+    note: "The definable version of the problem restricts the trees under consideration."
+  - title: "A remark on the tree property in a choiceless context"
+    authors: ["Arthur W. Apter"]
+    type: paper
+    location: "Archive for Mathematical Logic 50 (2011), 585-590, https://doi.org/10.1007/s00153-011-0233-z"
+    relationship: background
+    note: "A related result in the absence of the axiom of choice. Cited for comparison only."
+  - title: "Towards a model where every regular cardinal greater than ℵ₁ has the tree property"
+    authors: ["Spencer Unger"]
+    type: paper
+    location: "Oberwolfach Report 11/2017, Set Theory, 553-554, https://publications.mfo.de/bitstream/handle/mfo/3575/OWR_2017_11.pdf?isAllowed=y&sequence=1#page=27"
+    relationship: background
+    note: "A report on the problem of the full interval."
+  - title: "Strong tree properties along many segments of successors of singulars"
+    authors: ["William Adkisson"]
+    id: "arXiv:2608.07689"
+    type: paper
+    location: "https://arxiv.org/abs/2608.07689"
+    relationship: background
+    note: "Stronger branch principles on segments of successors of singulars."
+  - title: "The large cardinals between supercompact and almost-huge"
+    authors: ["Norman Lewis Perlmutter"]
+    id: "arXiv:1307.7387"
+    type: paper
+    location: "Archive for Mathematical Logic 54 (2015), 257-289, https://doi.org/10.1007/s00153-014-0410-y"
+    relationship: background
+    note: "Background on the large cardinal hypothesis and its formulation in terms of supercompactness."
+  - title: "The lottery preparation"
+    authors: ["Joel David Hamkins"]
+    id: "arXiv:math/9808012"
+    type: paper
+    location: "Annals of Pure and Applied Logic 101 (2000), 103-146, https://doi.org/10.1016/S0168-0072(99)00010-X"
+    relationship: background
+    note: "The lottery preparation is the starting point for the local preparations in the iteration."
+  - title: "Powers of regular cardinals"
+    authors: ["William B. Easton"]
+    type: paper
+    location: "Annals of Mathematical Logic 1 (1970), 139-178, https://doi.org/10.1016/0003-4843(70)90012-4"
+    relationship: background
+    note: "Support and factorization of iterations. Cited through the subsequent literature."
+  - title: "On strong compactness and supercompactness"
+    authors: ["Telis K. Menas"]
+    type: paper
+    location: "Annals of Mathematical Logic 7 (1975), 327-359, https://doi.org/10.1016/0003-4843(75)90009-1"
+    relationship: background
+    note: "Background on the size functions used in the preparations. Cited through the subsequent literature."
+  - title: "Changing measurable into accessible cardinals"
+    authors: ["Karel L. Prikry"]
+    type: paper
+    location: "Dissertationes Mathematicae 68 (1970), https://eudml.org/doc/268632"
+    relationship: background
+    note: "The countable cofinality case gives a precedent for the inverse system in the proof. Cited through the subsequent literature."
+  - title: "Changing cofinality of cardinals"
+    authors: ["Menachem Magidor"]
+    type: paper
+    location: "Fundamenta Mathematicae 99 (1978), 61-71, https://doi.org/10.4064/fm-99-1-61-71"
+    relationship: background
+    note: "Background on changing cofinality to an uncountable cardinal. Cited through the subsequent literature."
+  - title: "Sur un problème de Sikorski"
+    authors: ["Ernst Specker"]
+    type: paper
+    location: "Colloquium Mathematicum 2 (1949), 9-12, https://doi.org/10.4064/cm-2-1-9-12"
+    relationship: background
+    note: "The obstruction at μ⁺⁺ when 2^μ = μ⁺. The exposition uses the formulation in the introduction to arXiv:2505.08118."
+  - title: "Category forcings, MM⁺⁺⁺, and generic absoluteness for the theory of strong forcing axioms"
+    authors: ["Matteo Viale"]
+    id: "arXiv:1305.2058"
+    type: paper
+    location: "https://arxiv.org/abs/1305.2058"
+    relationship: background
+    note: "Background on forcing with complete Boolean algebras as conditions. The order used here imposes different restrictions on the homomorphisms."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      The proof uses Tau Ceti for Boolean names, Boolean equality and membership, quotients, regular completions and
+      basic forcing constructions. The challenge depends only on Mathlib.
+  - id: "arXiv:2102.02901"
+    relationship: independent
+    note: >-
+      Han and van Doorn formalized the independence of the continuum hypothesis in Lean 3 using Boolean-valued
+      models. Their development is cited for comparison.
+  - id: "https://www.isa-afp.org/entries/Independence_CH.html"
+    relationship: independent
+    note: >-
+      The Isabelle/ZF development of the independence of the continuum hypothesis uses forcing over countable
+      transitive models. It is cited for comparison.
+
+status:
+  scope: >-
+    The proof establishes the model-existence implication in Lean. It assumes a Vopěnka cardinal and no
+    additional preparation hypothesis. It leaves open optimal consistency strength. A metatheorem interpreting
+    Lean in a first-order background theory lies outside the formalization. The two admissions in Challenge.lean
+    reserve the comparison targets. Solution.lean and its proof dependencies have no admissions in the theorems.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "countableTransitiveModel"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "noAronszajnTrees"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "Codex"
+      tool_setup: "Mathematical development and Lean formalization with the Lean compiler."
+      prompting_notes: >-
+        Developed an earlier argument under an additional hypothesis on the preservation of supercompactness
+        by directed closed forcing.
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Opus 5.6"]
+      framework: "Claude Code with subagents"
+      tool_setup: "Mathematical development, Lean compilation, statement tests, literature search and review."
+      prompting_notes: >-
+        Removed the additional hypothesis, formulated the statement over Mathlib, reworked and shortened the
+        proof, organized the chapters and wrote the initial exposition. Separate instances reviewed the
+        definitions and compared the exposition with the code.
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "Codex"
+      tool_setup: "Lean, proof exporters, kernel checkers, Lake Comparator and metadata checks."
+      prompting_notes: >-
+        Rebuilt the project, repeated proof checks and controls, and prepared the submission files.
+        The subsequent research revision simplified the forcing lemmas and proved the countable
+        transitive model conclusion in Lean.
+  notes: >-
+    A human posed the problem and directed the investigation. AI systems produced the mathematical argument,
+    the Lean code and the documentation. The production and review workflows used the same model families.
+
+fidelity:
+  divergences: >-
+    The question concerns one model with the tree property at all regular cardinals above its own ω₁.
+    The theorem countableTransitiveModel gives a countable transitive set in the lowest set universe.
+    Its membership is ordinary membership. The second statement, noAronszajnTrees, only asks for a structure.
+    Both conclusions use the internal cardinals of that structure. The statements are theorems of
+    Lean's type theory. No syntactic implication between consistency statements is formalized.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Anthropic Claude Opus"
+    - "OpenAI GPT"
+  notes: >-
+    A separate AI instance examined the statement without the proof. The tests include comparisons in
+    Mathlib's ZFSet, equivalence with the set-of-structures formulation of the hypothesis and a nonvacuity
+    theorem in arbitrary models of ZFC. The theorem for a transitive set and the statement for a structure
+    were each checked with leanchecker-paranoid, NanoDa, lean4lean, con-leche and con-ron.
+    Each rejected a deliberately damaged proof. Independent comparisons use standalone statements.
+    No complete human reading or independent specialist review has been reported.
+
+alignment:
+  namespace: "NoAronszajn"
+  statements:
+    - source: "Countable transitive model in project.description"
+      lean: "countableTransitiveModel"
+      module: "Challenge (statement), Solution (proof)"
+      status: proved
+      note: "The set belongs to ZFSet.{0}. Countability and transitivity are external."
+    - source: "The same assertion for a structure (M,E)"
+      lean: "noAronszajnTrees"
+      module: "Challenge (statement), Solution (proof)"
+      status: proved
+      note: "T belongs to an arbitrary universe. M belongs to the lowest type universe."
+    - source: "Vopěnka cardinal"
+      lean: "NoAronszajn.IsVopenka"
+      module: "Challenge"
+      status: definition
+      note: "The family and set formulations agree by isVopenka_iff_textbook in NoAronszajnTests/Vopenka.lean."
+    - source: "Model of ZFC"
+      lean: "NoAronszajn.ZFC"
+      module: "Challenge"
+      status: definition
+      note: "Separation and Replacement range over formulas with parameters. See NoAronszajnTests/FirstOrder.lean."
+    - source: "The first uncountable ordinal and regular cardinals"
+      lean: "NoAronszajn.IsOmega1, NoAronszajn.IsRegular"
+      module: "Challenge"
+      status: definition
+      note: "Both are internal. NoAronszajnTests/Cardinals.lean compares them with Mathlib cardinals in ZFSet."
+    - source: "A κ-Aronszajn tree"
+      lean: "NoAronszajn.IsAronszajn"
+      module: "Challenge"
+      status: definition
+      note: "The predecessor sets are well-ordered. See NoAronszajnTests/Trees.lean and NoAronszajnTests/TreesInModels.lean."
+
+acknowledgements: >-
+  The development uses Mathlib and Tau Ceti. The cited mathematical works supply background and methods.
