@@ -34,11 +34,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
+      # Both Lean jobs need space for Mathlib, the project and the checkers.
+      # Only discard unused SDKs from the temporary GitHub-hosted machine.
+      - &lean_disk_space
+        name: Make room for Lean and Mathlib
+        if: runner.environment == 'github-hosted' && runner.os == 'Linux'
+        shell: bash
+        run: |
+          df -h .
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h .
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
         with:
+          use-github-cache: false
           build: true
           test: true
 
@@ -47,11 +58,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
+      - *lean_disk_space
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
         with:
+          use-github-cache: false
           build: false
       - name: Install bubblewrap for the sandbox of lake comparator
         # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor, which `bwrap` needs; the runner is disposable.
