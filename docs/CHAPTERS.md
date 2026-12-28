@@ -1,9 +1,10 @@
 # Chapters of the proof
 
-The [statements](../Challenge.lean) and their [proofs](../Solution.lean) have two comparison targets.
-The proof uses the definitions in [Statement.lean](../NoAronszajn/Statement.lean). The 80 chapters
-below are arranged by subject. The [mathematical account](GUIDE.md) starts with the conclusion and
-the preservation argument. Its [dictionary](GUIDE.md#9-dictionary) links individual declarations.
+The 80 files below are grouped by subject. [Challenge.lean](../Challenge.lean)
+states the two theorems. [Solution.lean](../Solution.lean) proves them using
+the [definitions](../NoAronszajn/Statement.lean) of the development.
+The [guide](GUIDE.md) outlines the argument and its [dictionary](GUIDE.md#9-dictionary)
+links the individual lemmas.
 
 ## 1. Tools from forcing
 
@@ -13,7 +14,7 @@ Projections, names, factorization and preservation of branches.
 2. [Systems, trees and their branches](../NoAronszajn/Forcing/SystemsAndTrees.lean)
 3. [Names for elements and quotients](../NoAronszajn/Forcing/NamesAndQuotients.lean)
 4. [Branch lemmas for quotients](../NoAronszajn/Forcing/BranchLemmas.lean)
-5. [The closed rest of an iteration](../NoAronszajn/Forcing/ClosedRest.lean)
+5. [The closed tail of an iteration](../NoAronszajn/Forcing/ClosedRest.lean)
 6. [Two-step iterations, term forcing and directed closure](../NoAronszajn/Forcing/TwoStepIterations.lean)
 7. [Knaster partial orderings and factoring at a cardinal](../NoAronszajn/Forcing/KnasterAndFactoring.lean)
 8. [Operations on names for partial orderings](../NoAronszajn/Forcing/OperationsOnNames.lean)
@@ -30,7 +31,7 @@ The language of membership, the two schemes and passage to a small elementary mo
 
 ## 3. Boolean-valued models
 
-The construction of a model from the three Boolean requirements.
+From a Boolean-valued universe to a countable transitive model.
 
 14. [Collapsing and preserving cardinals, in terms of names](../NoAronszajn/BooleanModels/CollapseAndPreservation.lean)
 15. [Extensions which add no new subsets](../NoAronszajn/BooleanModels/NoNewSubsets.lean)
@@ -45,7 +46,7 @@ The construction of a model from the three Boolean requirements.
 
 ## 4. The large cardinal
 
-The measures for the iteration and the simultaneous matching of the chosen data.
+The two uses of Vopěnka’s principle in the construction.
 
 24. [Vopěnka's principle for families of types](../NoAronszajn/LargeCardinals/VopenkaPrinciple.lean)
 25. [Measures](../NoAronszajn/LargeCardinals/Measures.lean)
@@ -68,7 +69,7 @@ The behavior of trees in centered extensions and inverse limits.
 
 ## 6. The terminal forcing
 
-The decision of a family of dense sets in one algebra.
+Deciding a family of dense sets in one Boolean algebra.
 
 37. [Labelled Boolean algebras and extension](../NoAronszajn/TerminalForcing/Conditions.lean)
 38. [Candidates for a dense set](../NoAronszajn/TerminalForcing/Candidates.lean)
@@ -90,7 +91,7 @@ The two comparison relations on partial functions with names as values.
 
 ## 8. Prepared cardinals
 
-The lottery at a height, the lifting and descent of covers.
+Lottery preparations, lifting embeddings and descending covers.
 
 49. [Lotteries](../NoAronszajn/PreparedCardinals/Lotteries.lean)
 50. [Iterations of uniform forcings](../NoAronszajn/PreparedCardinals/UniformIterations.lean)
@@ -99,7 +100,7 @@ The lottery at a height, the lifting and descent of covers.
 53. [Few possible answers](../NoAronszajn/PreparedCardinals/FewAnswers.lean)
 54. [Restricting conditions to small sets of coordinates](../NoAronszajn/PreparedCardinals/Restrictions.lean)
 55. [A branch lemma for uniform comparison](../NoAronszajn/PreparedCardinals/BranchLemma.lean)
-56. [Lifting the embedding and the way back](../NoAronszajn/PreparedCardinals/LiftedEmbedding.lean)
+56. [Lifting the embedding and descending to the original forcing](../NoAronszajn/PreparedCardinals/LiftedEmbedding.lean)
 57. [The two principles at a prepared cardinal](../NoAronszajn/PreparedCardinals/PrinciplesAtAPreparedCardinal.lean)
 
 ## 9. Successors of singular cardinals
@@ -138,7 +139,7 @@ The pairs and singular limits at a fixed index.
 
 ## 12. Bridges and the main theorem
 
-The interval between indices, the first condition and the proof of the theorem.
+Filling the intervals between indices and constructing the first condition.
 
 77. [The bridge criterion](../NoAronszajn/Conclusion/BridgeCriterion.lean)
 78. [An older index beside a bridge](../NoAronszajn/Conclusion/AnOlderIndex.lean)

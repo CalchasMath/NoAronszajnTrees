@@ -2,34 +2,36 @@
 
 ## 1. The theorem
 
-A $\kappa$-tree is a partial ordering in which the predecessors of each point are well-ordered,
-the height is $\kappa$, and each level is nonempty and of cardinality less than $\kappa$.
-A branch is cofinal if it meets every level. We say that $\kappa$ has the **tree property** if
-every $\kappa$-tree has a cofinal branch.
+**Theorem.** *Assume there is a Vopěnka cardinal $T$. There is a countable
+transitive model of ZFC in which every regular cardinal above $\omega_1$ has
+the tree property.*
 
-**Theorem.** *Suppose that $T$ is a Vopěnka cardinal. There is a countable transitive model
-of ZFC in which every regular cardinal greater than $\omega_1$ has the tree property.*
+A $\kappa$-tree has height $\kappa$ and nonempty levels of size less than
+$\kappa$. The predecessors of each node are well ordered by the tree order.
+A cofinal branch meets every level. The **tree property** at $\kappa$ says
+that every $\kappa$-tree has a cofinal branch.
 
-Here and below all the cardinals occurring in the conclusion are cardinals of the same model.
-The distinction matters even at the bottom of the interval. Below the first condition which we
-construct, the ground model's $\omega_1$ is countable.
+All the cardinals in the conclusion are computed in the same model. Even at
+the bottom of the interval this convention matters. The initial condition
+constructed in §8 makes the ground model's $\omega_1$ countable.
 
-There are two difficulties with the assertion. The first occurs already on a short interval.
-If $\mu$ is infinite and $2^\mu=\mu^+$, a theorem of Specker gives a $\mu^{++}$-Aronszajn tree.
-Thus in the desired model $2^\mu>\mu^+$ for **every** infinite $\mu$. This applies, in particular,
-when $\mu$ is a singular strong limit. The second difficulty concerns the upper end of the
-construction. We would like to stop at $T$ and take a model of height $T$. What ensures that the
-forcing which deals with all the cardinals below $T$ leaves $T$ regular?
+Two restrictions on the construction are worth keeping in mind. First, by
+Specker's theorem, if $\mu$ is infinite and $2^\mu=\mu^+$, there is a
+$\mu^{++}$-Aronszajn tree. In the desired model we must have $2^\mu>\mu^+$
+at every infinite $\mu$, including the singular strong limits. We use this
+observation only for motivation.
 
-The answer to the second question dictates the form of the forcing. Its conditions are complete
-Boolean algebras. We shall be able to decide a family of fewer than $T$ dense sets in a single
-such algebra. The argument for this assertion occupies [§3](#3-the-terminal-forcing).
-[Sections 4–7](#4-the-successor-of-a-regular-cardinal) give the construction of the algebras.
+Second, we propose to take the sets of rank less than $T$ in a forcing
+extension. How do we keep $T$ regular while arranging the tree property
+below it? In the [terminal forcing](#3-the-terminal-forcing) a condition
+is itself a small complete Boolean algebra. One such algebra suffices to
+decide any prescribed family of fewer than $T$ dense sets, in the sense of
+§3. [Sections 4–7](#4-the-successor-of-a-regular-cardinal) construct the
+algebras used in that argument.
 
-This is an account of the proof. We use the language of generic extensions when convenient.
-The formal argument uses names, Boolean values and density. The [dictionary](#9-dictionary)
-locates the definitions and proofs, including the hypotheses of the intermediate lemmas.
-The observation concerning Specker's theorem is motivation, external to the formal argument.
+We freely speak of generic extensions. The Lean proofs use names, Boolean
+values and density. The [dictionary](#9-dictionary) gives the corresponding
+definitions and lemmas.
 
 ### Two consequences of the hypothesis
 
@@ -42,9 +44,8 @@ $\mathcal A_i$ into $\mathcal A_j$.
 cardinality less than $T$ there is a normal fine $d$-complete ultrafilter on
 $\mathcal P_d(I)$.*
 
-As usual, $\mathcal P_d(I)$ is the set of subsets of $I$ of cardinality less than $d$.
-One also obtains a Menas function at each of the cardinals chosen for the construction. Its
-use is to bound the size of a forcing available at a stage of a preparation.
+Here $\mathcal P_d(I)=[I]^{<d}$. At each of the cardinals we choose, a Menas
+function bounds the sizes of the forcings offered in the lottery of §7.
 
 For the second consequence fix a set of eligible cardinals below $T$ containing all sufficiently
 large inaccessible closure points of a given function. At each eligible $t$ prescribe sets $X_i(t)$
@@ -63,11 +64,11 @@ $$
 $r$ preserving the specified constants, membership and evaluation. The maps fix the ordinals
 below $t$.*
 
-One includes $f$ in the closure requirement on $r$. The essential point is that the data at
-$t$ may depend on $t$ in an arbitrary manner. In §3 they will depend on the dense sets that
-have been given to us. There is no elementarity assumption on those dense sets.
-For the maps of simple types we use only the preservation just stated. A further operation
-that must be respected is explicitly included among the constants.
+Include $f$ among the functions under which $r$ is closed. We are free to
+choose the data at $t$ separately for each $t$. In §3 we choose them after
+the dense sets have been given. No elementarity hypothesis on the dense
+sets is involved. Whenever the argument requires $j$ to respect a particular
+operation, we include it among the constants.
 
 ## 2. The Boolean formulation
 
@@ -81,15 +82,16 @@ Boolean value one.
    partial map on $a$, and every tree of height $d$ with levels of cardinality at most $a$
    has a cofinal branch.
 
-The assertion is local. Both the alternative and the witness $a$ may depend on the condition.
-Say that $C$ is good **through** $\lambda$ if it is good at every ground model regular
-$d\leq\lambda$. The same terminology applies to a forcing by way of its completion.
+Both the alternative and the witness $a$ may depend on the condition.
+We say that $C$ is good **through** $\lambda$ if it is good at every ground
+model regular cardinal $d\leq\lambda$. For a forcing we apply this terminology
+to its completion.
 
-Suppose that $d$ is regular and greater than $\omega_1$ in the extension. Neither of the first
-two alternatives is possible. In the third, every level of size less than $d$ has size at most
-$|a|$ in the extension. Thus the trees in question have branches. Moreover an ordinal that was
-singular or failed to be a cardinal in the ground model cannot become a regular cardinal. This
-explains the restriction to ground model regular cardinals.
+It suffices to consider ground model regular cardinals. A map witnessing
+that an ordinal is singular or is not a cardinal remains a witness in the
+extension. If $d$ is still regular and exceeds $\omega_1$ there, only (3)
+can hold. Every level of a $d$-tree then has size at most $|a|$, so (3)
+gives a cofinal branch.
 
 An extension of $C$ is given by a complete homomorphism $h:C\longrightarrow C'$. We allow
 a kernel. In particular, $x\mapsto x\wedge p$ gives the relative algebra $C\mathbin{\upharpoonright}p$.
@@ -100,11 +102,15 @@ Agreement below $q$ means agreement after meeting each term with $q$.
 **Lemma 2.1.** *Suppose that $a$ is infinite, $C$ is good through $a$, and the extension
 $C'$ adds no subsets of $a$. Then $C'$ is good through $a$.*
 
-Indeed the names for the functions, orders and branches in the definition can be given by
-matrices of at most $a$ Boolean values. On a dense set these matrices lift to the old algebra.
-The proof with matrices also gives the version needed at inverse limits. A surjective Boolean homomorphism preserving
-joins of length less than an uncountable $\lambda$ carries the value of goodness at $d<\lambda$
-to the corresponding value in its range.
+**Proof.** Code the functions, orders and branches in the definition by
+matrices of at most $a$ Boolean values. Densely in $C'$ these matrices are
+images of matrices over $C$. Apply goodness in $C$ and carry the witnesses
+forward. $\square$
+
+We also use this argument at inverse limits. A surjective Boolean homomorphism
+preserving joins of length less than an uncountable $\lambda$ carries the
+Boolean value of goodness at $d<\lambda$ to the corresponding value in its
+range.
 
 **Theorem 2.2.** *Let $C$ be a nontrivial complete Boolean algebra. Suppose that*
 
@@ -114,54 +120,68 @@ to the corresponding value in its range.
 
 *Then there is a model as in the theorem of §1.*
 
-The first and third assertions give the bounds for the rank construction at $T$. In particular
-a set of fewer than $T$ arguments cannot require an unbounded set of ranks for its values.
-The second assertion gives the tree property throughout the required interval.
+Conditions (1) and (3) give the rank bounds for the power set and replacement
+axioms. In particular, the values of a function on a set of size less than $T$
+have ranks bounded below $T$ if each value has rank less than $T$. Condition
+(2) gives the tree property.
 
-A qualification about rank is essential. Call a name $x$ **small** if each child is small
-and
+**Small names.** Call a name $x$ small if each of its immediate subnames is
+small and
 
 $$
  \bigvee_{\operatorname{rank}(y)<T}\Vert x=y\Vert=1.
 $$
 
-Small names are closed under mixing along maximal antichains. Closure under mixing can fail for the
-names of external rank less than $T$. In fact on an antichain of size $T$ one can mix the names of all
-the ordinals below $T$. For an ultrafilter avoiding the joins of bounded initial segments of
-this antichain, the resulting ordinal exceeds every one of the canonical ordinals below $T$.
+The distinction between Boolean and external rank is important. Small names
+are closed under mixing along maximal antichains. Names of external rank
+less than $T$ need not be. For example, on an antichain
+$\langle b_\alpha:\alpha<T\rangle$ mix the names $\check\alpha$.
+An ultrafilter containing $\bigvee_{\alpha<T}b_\alpha$ and omitting every
+bounded initial join interprets the mixture as an ordinal above every
+$\check\alpha$ for $\alpha<T$.
 
-For an ultrafilter $U$ on $C$ identify small names $x,y$ when $\Vert x=y\Vert\in U$ and
-interpret membership in the same manner. The preceding example explains why one cannot
-first take the quotient and then choose an externally bounded representative in every
-equivalence class. Nor can one infer from $\bigvee_i b_i\in U$ that some $b_i$ belongs to $U$.
+For an ultrafilter $U$ on $C$, identify small names $x,y$ if
+$\Vert x=y\Vert\in U$ and interpret membership in the same way. The example
+shows why a class in this quotient need not have a representative of external
+rank less than $T$.
 
-Here is the rule that replaces that inference. Suppose a property of ultrafilters has a
-Boolean value $b$. If the property holds for every ultrafilter containing $b_i$, for each
-$i$, then $b_i\leq b$ for each $i$. Hence $\bigvee_i b_i\leq b$. By mixing, an existential
-quantifier has a witness attaining its value. Induction now gives a Boolean value for every
-first-order formula with fixed small names as parameters. This suffices for the rule, in
-particular for the two axiom schemes. Local bounds on the ranks of the possible values
-give a set containing the range in Replacement. Separation and uniqueness give the range
-itself.
+We use the following elementary observation repeatedly. Suppose a property
+of ultrafilters has Boolean value $b$, and that for each $i$ the property
+holds for every ultrafilter containing $b_i$. Then $b_i\leq b$ for each $i$,
+whence $\bigvee_i b_i\leq b$. This argument does not require an ultrafilter
+containing the join to contain a summand.
 
-The full quotient may be ill-founded. We can, however, arrange that a countable
-elementary substructure is well founded. First form the closed Skolem terms and
-choose names for their values by the mixing argument. This can be done before
-choosing any ultrafilter. The image of the terms in any quotient contains
-witnesses for existential formulas with parameters in that image.
+Mixing gives a witness attaining the Boolean value of an existential
+formula. Induction on formulas now gives Boolean values for all first-order
+formulas with small names as parameters, so the observation applies to
+both axiom schemes. For Replacement, local bounds on the ranks of the
+possible values give a set containing the range. Uniqueness and Separation
+give the range itself.
 
-Enumerate the terms. At the turn of a name $x$ let $b$ be the current condition.
-Choose a small name $x^*$ of least external rank for which $q_x=b\wedge\Vert x=x^*\Vert>0$
-and continue below $q_x$. The name $x$ itself was available. No stronger condition
-can identify $x$ with a name of smaller rank. Let $U$ be an ultrafilter containing
-the descending sequence.
+**Well-foundedness.** The full quotient may be ill-founded. We choose $U$
+so that a countable elementary substructure of the quotient is well founded.
+Before choosing $U$, use mixing to assign a name to each closed Skolem term.
+In any quotient, each existential formula with parameters among the
+classes of these names has a witness among them whenever it holds.
 
-If $[x]\in[y]$, then $q_x\wedge\Vert x\in y^*\Vert>0$. Thus for some child $z$ of
-$y^*$ we have $q_x\wedge\Vert x=z\Vert>0$. The rank of $x^*$ is at most that
-of $z$, which is strictly less than the rank of $y^*$. Choose a term for each
-class. The ranks of the corresponding representatives decrease along membership.
-The elementary substructure is therefore well founded in the ground universe.
-Its Mostowski collapse gives the required countable transitive set.
+Enumerate the terms. When we come to the name $x$, let $b$ be the current
+nonzero condition. Among the small names $x^*$ for which
+$q_x=b\wedge\Vert x=x^*\Vert>0$, choose one of least external rank. There
+is at least one choice, namely $x$. Continue below $q_x$. Let $U$ contain
+the resulting descending sequence.
+
+Suppose $[x]\in[y]$ in the quotient. Since $[y]=[y^*]$, we have
+$q_x\wedge\Vert x\in y^*\Vert>0$. Expanding the Boolean value of membership,
+we find an immediate subname $z$ of $y^*$ with
+$q_x\wedge\Vert x=z\Vert>0$. By minimality,
+
+$$
+ \operatorname{rank}(x^*)\leq\operatorname{rank}(z)<\operatorname{rank}(y^*).
+$$
+
+Choose one term for each class in the elementary substructure. The corresponding
+ranks decrease along membership, proving well-foundedness in the ground universe.
+The Mostowski collapse gives the countable transitive model.
 
 ## 3. The terminal forcing
 
@@ -185,12 +205,13 @@ such that the nonzero elements of the form $h(b)\wedge s$, for $b\in B_i$ and $s
 are dense in $E$. Centering is expressed by $B_i$-values for membership in filters which
 cover the positive part of the quotient.
 
-A stronger condition $(E',a')$ has $a'\geq a$ and a complete homomorphism from $E$ to $E'$
-commuting with the maps from the bases and adding no subsets of $a$. A set of ordinals below
-$T$ labels the elements of $E$ surjectively. Respect for the labels makes the witnessing
-homomorphism unique. The labels bound the
-number of conditions of bounded size and bounded labels. Restriction to a nonzero element
-of $E$ is an extension of the same length.
+For $(E',a')\leq(E,a)$ we require $a'\geq a$ and a complete homomorphism
+$E\to E'$ which commutes with the base maps and adds no subsets of $a$.
+Each condition uses fewer than $T$ ordinals below $T$ as labels. Every
+element of $E$ has a label. An extension retains each old label and interprets
+it as the image of the element it labelled. This determines the homomorphism
+uniquely. Restriction to any nonzero element of $E$ is an extension of the
+same length.
 
 ### Deciding dense sets
 
@@ -202,17 +223,23 @@ $E\mathbin{\upharpoonright}y$, with the induced data, extends $p$.
 $\langle D_x:x\in X\rangle$ is a family of dense sets with $|X|<T$. There is a $q\leq p$
 of length at least $b$ which decides every $D_x$.*
 
-It would be considerably stronger to require a common extension in all the dense open sets.
-The distinction is just what is needed in the following argument.
+The restrictions witnessing the decision may vary with $x$. We do not
+require $q$ to belong to every $D_x$, even when the $D_x$ are open.
 
 **Theorem 3.2.** *The regular completion of $\mathbb P$ satisfies the three requirements of
 Theorem 2.2.*
 
-**Proof.** Let $\dot f$ be a name for a function from $X$ to $T$, where $|X|<T$. For each
-$x$ take the dense set which decides $\dot f(x)$. Apply Theorem 3.1 and let $E$ be the algebra
-of the resulting condition. For a fixed $x$ there are at most $|E|$ choices for the value,
-one for each of the relevant restrictions of $E$. The set of possible values for all $x$ has
-size at most $|X|\cdot|E|<T$ and hence is bounded in $T$.
+**Proof.** Let $\dot f$ name a function from $X$ to $T$, where $|X|<T$.
+Apply Theorem 3.1 to the dense sets deciding $\dot f(x)$ for $x\in X$.
+Write $q=(E,a)$ for the resulting condition. For each $x$ and $u\in E^+$
+choose a restriction below $u$ deciding $\dot f(x)$. There are at most
+$|X|\cdot|E|<T$ values so chosen.
+
+Why do these values suffice? Given $r\leq q$, let $u$ be the least element
+of $E$ whose image in the algebra of $r$ is $1$. Every nonzero $y\leq u$
+has nonzero image. For each $x$ we can therefore restrict $r$ to the image
+of the chosen $y$ below $u$. This forces the chosen value of $\dot f(x)$.
+By regularity in the ground model, $q$ forces the range to be bounded in $T$.
 
 Now fix a condition of length $a\geq|X|$ and consider a name for a subset of $X$. The same
 argument applied to membership gives, densely, a name over the algebra of a stronger condition.
@@ -223,14 +250,14 @@ are dense for every $d<T$. Lemma 2.1 at these conditions proves the remaining as
 
 ### Proof of Theorem 3.1
 
-First suppose the list is nonempty and shorter than the length $\delta$ of $p$.
-Repeat each set cofinally often in a list
-$\langle D_\alpha:\alpha<\delta\rangle$. The base used in the construction has the form
-$B(t)$, where $t$ is eligible, lies above the data of $p$, and is less than the length
-$\xi$ of the base. We can require $t>b$. Once this case is proved, apply it first to the
-single dense set $\mathbb P$, asking that the new length exceed both $b$ and the size of
-the given family. For an empty family this suffices. Otherwise apply the same case again
-at the new length.
+It suffices to treat a nonempty family of size less than the length
+$\delta$ of $p$. Indeed, first apply this case to $\{\mathbb P\}$ to
+increase the length beyond both $b$ and the size of the given family.
+Unless the family is empty, apply it again at the new length.
+
+List the dense sets as $\langle D_\alpha:\alpha<\delta\rangle$, repeating
+each cofinally often. We shall choose an eligible $t>b$ above the data
+of $p$ and use a base $B(t)$ of length $\xi>t$.
 
 Over this one base form an inverse system
 
@@ -240,13 +267,13 @@ $$
  \qquad(\alpha<\delta).
 $$
 
-The first algebra extends $p$. Each successor algebra decides the corresponding dense set by
-restriction. The backward homomorphism is the identity on the base and preserves joins of
-length less than $t$. It satisfies a normality condition relative to a set $H_\alpha$ of
-cardinality greater than $t$. The homomorphism plays the role of a measure with values in
-$X_\alpha$. Completeness here concerns families in the ground model. At limits take the algebra
-of coherent threads. Restrict the final limit to a nonzero part which extends $p$.
-Cofinal repetition makes the restrictions deciding each dense set dense there.
+Take $X_0$ extending $p$. At stage $\alpha+1$ decide $D_\alpha$ by
+restriction. The backward homomorphism fixes the base and preserves joins
+of fewer than $t$ terms in the ground model. It acts as an $X_\alpha$-valued
+measure, with a normality condition relative to a set $H_\alpha$ of size
+greater than $t$. At limits take the algebra of coherent threads. Restrict
+the final limit to a nonzero part extending $p$. By cofinal repetition,
+restrictions deciding any given $D_\alpha$ are dense there.
 
 **The successor step.** Fix $\alpha$ and put $X=X_\alpha$. We must obtain a map into $X$
 from an algebra which decides $D_\alpha$. First construct a product $Y(t,\alpha)$ which
@@ -255,12 +282,13 @@ does not depend on the choice of $X$.
 Call an extension $A$ of the base **absorbing** from $a$ to $\xi$ if every extension of
 $A$ which is centered by fewer than $a$ filters, has quotient density at most $a$ and is
 good through $a$, is good through $\xi$. For a candidate $y=(E_y,a_y)$ from $D_\alpha$
-with data below $t$, use an absorbing algebra $A$ from $a_y$ to $\xi$. Here the map from
-$B(t)$ to $A$ must be **injective**. It adds no subsets of $a_y$, and its quotient has a
-dense subset of size at most $|H_\alpha|$. The injectivity ensures that the support of $y$
-survives in the amalgam of $E_y$ and $A$ over the base of $y$. The amalgam adds no subsets
-of $a_y$ over $E_y$. The amalgam is small over $A$
-in the preceding sense. Lemma 2.1 and absorption therefore give goodness through $\xi$.
+with data below $t$, use an absorbing algebra $A$ from $a_y$ to $\xi$. Both arrows in
+$B_y\to B(t)\to A$, where $B_y$ is the base of $y$, are injective and
+add no subsets of $a_y$. The quotient of $A$ over $B(t)$ has a dense
+subset of size at most $|H_\alpha|$. Injectivity keeps the support of $y$
+nonzero in the amalgam of $E_y$ and $A$ over $B_y$. The amalgam adds no
+subsets of $a_y$ over $E_y$ and is small over $A$ in the sense above.
+Lemma 2.1 and absorption give goodness through $\xi$.
 Candidates also satisfy $a_y\geq\delta$ and preserve the regularity of $\delta$.
 
 Take the Boolean product of the amalgams for all the candidates. Factors are repeated with
@@ -282,8 +310,8 @@ accommodate arbitrary dense subsets of the terminal forcing.
 
 In the larger product use the factor given by this $y$, the set $j\mathbin{''}H_\alpha$ and
 the corresponding table. Evaluation at the factor maps $Y(t,\alpha)$ into a common
-algebra with $X$. After reconciling the two maps from the base, use the no-new-subsets
-condition there. On a nonzero piece one can read the images of elements of $Y(t,\alpha)$
+algebra with $X$. Once the two maps from the base agree on a nonzero part, we use the
+fact that the extension adds no subsets of the prescribed length. On a nonzero piece one can read the images of elements of $Y(t,\alpha)$
 as elements of $X$. Their values are unique on the projection of this piece to $X$.
 Such projections are dense, so the local definitions combine along a maximal antichain
 of $X$. No common extension of the different choices of $y$ is needed.
@@ -294,8 +322,8 @@ The element of the smaller product answering the code of $x$ then maps to $x$.
 
 **The master condition.** There are two maps from $B(t)$ to $B(r)$, the map just obtained
 and the map of the system of bases. We need agreement on a nonzero part of the support
-of the chosen candidate. Present the base at $t$ as the completion of $R(t)*\dot Q(t)$, where conditions of $R(t)$ are coded by bounded subsets of
-$t$. The root codes are coherent under restriction, so that transport by $j$ agrees on
+of the chosen candidate. Present the base at $t$ as the completion of
+$R(t)*\dot Q(t)$, where bounded subsets of $t$ code the conditions of $R(t)$. The root codes are coherent under restriction, so that transport by $j$ agrees on
 the earlier root with the specified projection. The first factor at $r$ projects onto
 the entire iteration at $t$, inducing the given base map. It therefore supplies a filter
 on that iteration. The images of its second coordinates form
@@ -310,12 +338,10 @@ give a cofinal map from the index set into $t$ and a partial surjection from $t$
 For the latter, lift each row of a trace matrix. At a successor cut the preimages down by
 the trace and remove overlaps. The diagonal union identity keeps their images unchanged.
 At a limit all the pairwise meets are zero at every coordinate, which suffices.
-Above $\nu$ the limit is centered over the base by at most $\nu$ filters. Thus the remaining
-requirements concern the behavior at $\nu^+$ and the heights above it in centered
-extensions of the base.
-The next sections establish precisely these requirements, the absorbing extensions, and the
-factorization used for the master condition. The formal hypotheses on the bases are collected
-in [Places for runs](../NoAronszajn/TerminalForcing/PlacesForRuns.lean).
+The limit is centered over the base by at most $\nu$ filters. It remains
+to treat $\nu^+$ and the higher cardinals in centered extensions of the
+base. Sections 4–7 also supply the absorbing extensions and the factorization
+used for the master condition. See [the hypotheses on the bases](../NoAronszajn/TerminalForcing/PlacesForRuns.lean).
 
 ## 4. The successor of a regular cardinal
 
@@ -333,9 +359,10 @@ In applications the Cohen names may be taken over a projection of $P$. Both coor
 two orderings. In one, equality of an old value with a new value is forced. In the other,
 the old name itself is retained. If an extension in the first ordering is given, replace
 the values on the old domain by the old names. This gives an equivalent extension in the
-second ordering below the condition forcing agreement. Thus the product using literal
-extension projects to the iteration. Literal extension gives closure by unions and the
-Knaster property at $\xi$ by a $\Delta$-system argument.
+second ordering below the condition forcing agreement. This gives a projection from
+the product with literal extension onto the iteration. Under literal extension
+the Cohen and collapse coordinates are $<\beta$-closed and $<\tau$-closed,
+respectively, by unions. The product is $\xi$-Knaster by a $\Delta$-system argument.
 
 Two provisos are important.
 
@@ -368,22 +395,26 @@ $B$-extension a system of relations. Put $x\,R_i\,y$ if the Boolean value of the
 that $x$ precedes $y$ in the tree belongs to $F_i$. Each relation is tree-like.
 For each node and each lower level there is a predecessor on that level for some relation.
 
-The first principle, the tree property for systems at $(\tau,\xi)$, gives a cofinal set of
-nodes any two of which have a common upper node for one fixed relation. For the second
-principle consider tree-like relations $R_i$ on
-ordinals below $\xi$. **Coherent choices** supply sets $G_\alpha\subseteq I$ for all sufficiently
-large $\alpha$ with the following properties.
+The **tree property for systems** at $(\tau,\xi)$ gives an $i_*\in I$ and
+a cofinal set of nodes any two of which have a common $R_{i_*}$-upper bound.
+
+The second principle concerns tree-like relations $R_i$ on ordinals below
+$\xi$. **Coherent choices** are sets $G_\alpha\subseteq I$, for all sufficiently
+large $\alpha$, satisfying the following two conditions.
 
 1. If $\alpha<\gamma$ and $i\in G_\alpha\cap G_\gamma$, then $\alpha\,R_i\,\gamma$.
 2. For each such $\alpha$ there is a finite list of increasing pairs such that $G_\alpha$
    contains every index whose relation contains all pairs on the list.
 
-Here is the use of finiteness. Apply the second principle on the cofinal set furnished by
-the first. The distinguished filter contains the meet $y_\alpha$ of the Boolean values
-specified by each finite list. Any filter containing both $y_\alpha$ and $y_\gamma$ verifies
-the required comparison. Since the filters cover the quotient, $y_\alpha\wedge y_\gamma$
-forces that comparison. These values supply compatible pieces of a branch. Applying the
-argument below arbitrary conditions gives the assertion with Boolean value one.
+Apply the second principle to the chosen nodes in increasing order of
+height. By tree-likeness, every increasing pair belongs to $R_{i_*}$.
+For each $\alpha$ the filter $F_{i_*}$ contains the meet $y_\alpha$ of
+the finitely many Boolean values on the list for $\alpha$. If $F_i$
+contains both $y_\alpha$ and $y_\gamma$, then (2) puts $i$ in both
+$G_\alpha$ and $G_\gamma$, and (1) gives the comparison for $\alpha<\gamma$.
+Since the filters cover the quotient, $y_\alpha\wedge y_\gamma$ forces
+this comparison. These compatible pieces give a branch. Repeating the
+argument below each condition gives Boolean value one.
 
 Call $(\tau,\xi)$ a **good pair** for $B$ if $\tau<\xi$, $\xi$ is regular and remains so,
 every ground set of size less than $\xi$ is a partial image of $\tau$ in the Boolean
@@ -392,9 +423,6 @@ extension, and a presentation of $B$ satisfies both principles.
 **Theorem 4.1.** *Suppose $\tau$ is infinite and $(\tau,\xi)$ is a good pair for $B$.
 If $A$ is centered over $B$ by fewer than $\tau$ filters, $A$ preserves the regularity of
 $\xi$ and gives a cofinal branch to every tree of height $\xi$ and width at most $\tau$.*
-
-The conclusion needed in applications is the branch assertion in $A$. There is no need to
-establish coherent choices again in $A$.
 
 ## 5. Successors of singular cardinals
 
@@ -409,13 +437,17 @@ above this bound gives a branch through the resulting narrow system.
 
 ### The assertion at the limit
 
-We say that $\nu$ is **good singular** for $B$ if the following holds for each
-$\eta<\kappa\leq\nu$. Let $A$ be the inverse limit of a system over $B$ of cardinality
-less than $\kappa$, whose backward maps preserve joins of length less than $\kappa$.
-Assume a cofinal family of stages indexed by the ground model $\eta$, allowing
-repetitions. Each of these stages is centered over $B$ by fewer than $\nu$ filters, each
-$\kappa$-complete. In $V^A$ every tree of height $(\nu^+)^V$ and
-width at most $|\nu|$ is to have a cofinal branch.
+Fix $\eta<\kappa\leq\nu$. Let $A$ be the inverse limit of a system over $B$
+indexed by a join-semilattice of size less than $\kappa$. Assume the backward
+maps preserve joins of fewer than $\kappa$ elements. Suppose we have a cofinal
+family of stages indexed, possibly with repetitions, by the ground model $\eta$.
+Each of these stages is centered over $B$ by fewer than $\nu$ filters. For each
+filter the Boolean values of membership must preserve nonempty meets of fewer
+than $\kappa$ terms for sequences in the ground model.
+
+We say that $\nu$ is **good singular** for $B$ if, for every such $\kappa$ and
+system, every tree in $V^A$ of height $(\nu^+)^V$ and width at most $|\nu|$
+has a cofinal branch.
 
 This formulation includes the case in which $\nu$ has been collapsed. It also includes a
 single sufficiently centered extension. In a proper inverse limit there may be $\nu$ filters
@@ -441,20 +473,24 @@ In a [ranked tree](../NoAronszajn/SingularSuccessors/NarrowSystems.lean) one has
 $\nu$ keys and, at each rank, fewer than $\nu$ labels. The assertion that a pair of levels
 is read using a given key is upward closed in the rank. If two levels are read against a
 common higher level with the same key and rank, a strengthening witnesses the connection
-between the two lower levels at that rank. The common key is essential to narrowing.
-Use $a$ copies of the lifting forcing. The cut at $a$ permits the pigeonhole argument.
-The cut at $t$ bounds the levels of possible intersections of different copies.
-When a set of labels has been fixed, take the next $a$ above its size. Thus the
-same cardinal counts the copies and bounds the number of possible labels strictly.
-This gives coherent choices and a cofinal line at some rank.
+between the two lower levels at that rank. Suppose some condition forces that each pair of levels is connected by
+some key at some rank. We seek a condition forcing a cofinal line with a
+fixed label.
 
-Write the projections as $F\longrightarrow E\longrightarrow W$. There are two distinct
-arguments here.
+Once a set $L$ of labels is fixed, choose the next $a$ with $|L|<a$ and use
+$a$ copies of the lifting forcing. The cut at $a$ gives the pigeonhole
+argument, and the cut at $t$ bounds the levels of possible intersections
+of different copies. This yields coherent choices and the required line.
 
-1. The first quotient is covered by at most $\nu$ linked pieces. A single piece supplies
-   compatible decisions on cofinally many levels. This gives the **existence** of a line
-   with the indicated label in the smaller extension. Coherent choices descend as well.
-   An arbitrary cofinal subset of a branch need not itself descend.
+Factor the projection as $F\longrightarrow E\longrightarrow W$.
+
+1. The quotient of $F$ over $E$ is covered by at most $\nu$ linked pieces.
+   After strengthening, any disagreement between two copies of the line
+   can be witnessed below a fixed bound. Force a node above that bound onto
+   the line. Two further decisions cannot disagree below this common node,
+   so their nodes are comparable. This gives a line with the same label in the
+   smaller extension. An arbitrary cofinal subset of the original branch
+   need not descend. Coherent choices descend by the same argument.
 2. From $E$ one works over the inverse limit in the definition of good singularity. The
    filters there give the groups of relations for the coherent choices. In the amalgamated
    forcing one argues that, if a branch cannot be obtained below a strengthening, the
@@ -464,11 +500,11 @@ arguments here.
    of new $\nu$-sequences in the intermediate quotient, and lower bounds for the specified
    names for descending sequences with a common tag.
 
-The length of the recursion in the second argument is the cofinality of $\nu$ **in the
-extension**. An initial segment of the old length might already be cofinal there. The proof
-asks for lower bounds when the proper initial segments of the named sequence are bounded.
-This is where using names, as opposed to checking closure on ground model sequences, is
-indispensable.
+The second recursion has length $\operatorname{cf}(\nu)$ **in the extension**.
+There may now be a new sequence cofinal in $\nu$ of length less than
+$\eta=(\operatorname{cf}\nu)^V$. At each proper initial segment the rank
+indices used so far are bounded in $\eta$. The lower-bound hypothesis applies
+to names for descending sequences of these lengths.
 
 ## 6. The iteration
 
@@ -517,10 +553,10 @@ predecessor of $p$, use $\beta=a_q$. If there is no such predecessor, take $q$ t
 first place and again use $a_q$. The names in the Cohen part use only $P_i$ and the
 preparations strictly before $q$.
 
-Thus there is full support in the sequence of preparations and in the product of the
-Mitchell forcings, subject to the internal support restrictions of the factors. The
-preparations are successive. The Mitchell forcings are independent of one another in the
-precise sense that none of their defining names requires a preceding Mitchell generic.
+Use full support both in the iteration of the preparations and in the product
+of the Mitchell forcings, retaining the support restrictions within each factor.
+The preparations are successive. The names defining each Mitchell forcing use no
+earlier Mitchell generic.
 
 **Lemma 6.1.** *At each index $i$ the following hold.*
 
@@ -546,17 +582,16 @@ Fix $p$ and let $\xi=\xi_p$. Denote the earlier forcing and the preparations bef
 by $M$, and the preparation at $p$ by $L$. Suppose that $\dot Q$ is a name over $M*L$ for
 a forcing of size less than $T$ directed closed for families of size less than $\xi$.
 Choose the ground model measure so that $j(f)(\xi)$ is large enough for $\dot Q$.
-The stage $\xi$ of $j(L)$ sees $L$. One can therefore choose the forcing named by
-$\dot Q$ at that stage. A master condition is obtained by taking a lower bound for the
-image of the filter. This is the use of the Menas function. The function bounds a size.
-It need not predict a name.
+At stage $\xi$ of $j(L)$ the preceding generic includes the generic for $L$.
+Choose the forcing named by $\dot Q$ in the lottery and take a lower bound
+for the image of the filter as master condition. The Menas function need
+only bound the size of the forcing.
 
-There is a complication. The Cohen factors of width $a_p$ in the subsequent construction
-are too narrow for this argument, and the next collapse depends on them. Compare the next
-steps uniformly over these Cohen factors, requiring the comparison to hold for all their
-conditions. For this ordering the required lower bounds are available over $M*L$.
-It is the uniformly compared forcing that is absorbed. Returning to the actual ordering
-requires a separate argument.
+The subsequent Cohen factors of width $a_p$ are too narrow for this
+argument, and the next collapse depends on them. Require comparisons of
+the subsequent conditions to hold uniformly over all conditions in those
+Cohen factors. This order has the required lower bounds over $M*L$. After absorbing it
+we must recover a branch for the original order.
 
 ### The branch argument
 
@@ -569,11 +604,10 @@ than $\tau$ pieces descends through the residual forcing with fewer than $\tau$ 
 On passing from uniform to actual comparison and removing the tail, one obtains a cover
 of all sufficiently high levels by fewer than $\xi$ pieces.*
 
-Here is the splitting argument for the second assertion. Consider two uniform extensions
-which are compatible in the actual ordering. For each relation, either one can extend the
-two conditions to force incompatible decisions for that relation, or this is impossible.
-In the former case make the extensions. In the latter case the common possibilities give
-a piece of a branch in the smaller extension.
+For the second assertion take two uniform extensions compatible in the
+actual ordering. For each relation, strengthen the two conditions to force
+incompatible decisions whenever possible. If no such strengthening exists,
+the common possibilities give a piece of a branch in the smaller extension.
 
 A fresh Cohen bit in the preparation chooses between the two uniform extensions. Repeat
 this construction on a binary tree of height $b_p$. The Cohen subsets give $\xi$ paths,
@@ -583,8 +617,7 @@ case for that relation is impossible. The piece obtained in the other case conta
 node. Varying the level gives the cover. The residual forcing is handled by the analogous
 construction at the width of the Mitchell forcing itself.
 
-Two details of the argument are significant. Small supports outside a common root are
-separated at successive splittings. The conditions attached to a path are then compatible
+At successive splittings separate the small supports outside a common root. The conditions attached to a path are then compatible
 with those used at all sufficiently late splittings. Also the new narrow Cohen factors
 belong with the companion, while the factors of width $a_p$ belong with the separately
 closed forcing. Both must still be removed. For the last quotient, use the literal
@@ -604,7 +637,7 @@ base and level hypotheses in addition to the bound on the size of the earlier fo
 
 ### Limits of heights
 
-**Theorem 7.3.** *Let $p$ be a height with a nonempty initial segment of places having no
+**Theorem 7.3.** *Let $p$ be a place whose predecessors form a nonempty set with no
 last member. Then $\mu=\sup_{q<p}\xi_q$ is good singular for $B_i$.*
 
 Compare all the collapse coordinates uniformly over their Cohen parts. In the resulting
@@ -662,27 +695,25 @@ Theorems 7.2 and 7.3 handle the subsequent heights and limits. At a proper initi
 we need only the cofinal map into $t$ given by the limit argument. Its ground model index
 may have been collapsed earlier.
 
-It remains to see that the terminal forcing has a condition. Choose an eligible $t$ and
-take $i=(t,\omega_1)$. Beside $W_i$ force with finite sequences from $\theta_i$.
-Below the first height of $i$ every ordinal is now countable. This gives the first
-alternative of §2 through that height. Above it the extension is centered over $B_i$ by at
-most $\theta_i$ filters, and the preceding argument applies. The resulting nonzero algebra
-gives the first condition.
+Finally we need a condition in the terminal forcing. Choose an eligible $t$,
+put $i=(t,\omega_1)$ and let $\lambda$ be its first height. By Theorem 7.2
+every ordinal below $\lambda$ is a partial image of $\theta_i$ over $B_i$.
+Forcing with finite sequences from $\theta_i$ beside $W_i$ makes $\theta_i$
+countable. This gives alternative (1) of §2 through $\lambda$. Above
+$\lambda$ apply the preceding argument, since the extension is centered
+over $B_i$ by at most $\theta_i$ filters. The resulting nonzero algebra
+supplies the first condition.
 
-Theorem 3.1 now applies, and Theorems 3.2 and 2.2 give the required model. $\square$
-
-The proof of [well-foundedness](../NoAronszajn/BooleanModels/WellFoundedModel.lean)
-precedes the [collapse](../NoAronszajn/ModelsOfZFC/SmallModels.lean#L155). The
-[main theorem](../NoAronszajn/Conclusion/MainTheorem.lean#L150) gives a countable
-transitive model. The use of a Vopěnka cardinal to choose matching sites is sufficient.
-The optimal hypothesis remains open.
+Theorems 3.1 and 3.2 now give the hypotheses of Theorem 2.2. The
+[well-founded elementary substructure](../NoAronszajn/BooleanModels/WellFoundedModel.lean)
+and its [collapse](../NoAronszajn/ModelsOfZFC/SmallModels.lean#L155)
+yield the [countable transitive model](../NoAronszajn/Conclusion/MainTheorem.lean#L150).
+$\square$
 
 ## 9. Dictionary
 
-In the following table the links lead to source lines in this revision. The project
-usually writes $\kappa$ for $T$. Within a proof the notation for an intermediate height
-may differ from the notation here. See also the [chapter index](CHAPTERS.md).
-
+The Lean files usually write $\kappa$ for $T$. The links below point to the
+declarations in this revision. See also the [chapter index](CHAPTERS.md).
 
 ### Forcing
 
@@ -833,7 +864,7 @@ Menas. The inverse systems in §3 follow the pattern of Prikry and Magidor. For 
 complete Boolean algebras as conditions in a different setting see
 [Viale](https://arxiv.org/abs/1305.2058).
 
-The particular features to check here are the choice of the embedding after the products
-have been formed, the passage from uniform to actual comparison, and the absorption over
-an earlier index. The [bibliography](../formalization.yaml) records the roles of the cited
-works. Priority is unknown.
+For the choice of the embedding after the products have been formed, see §3.
+The passage from uniform to actual comparison is in §§5 and 7, and the
+absorption over an earlier index is in §7. The [bibliography](../formalization.yaml)
+gives further references. We make no claim of priority.
