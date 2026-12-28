@@ -21,16 +21,16 @@ which speaks about types directly.
 ordinals below t we form all types of finite order: with two types we form the type of all functions
 from the first to the second, and with a type we form its power set. Let us call the results the
 *simple types* at t. The constants are elements c_k(t) of simple types, for instance the operations
-of an algebra. What should an elementary embedding from t to r be? It is a family of maps, one for
-each simple type, from the type at t to the type at r. We ask that these maps commute with the
-application of functions and with membership, and that j(α) = α for all ordinals α < t; this is the
-structure `TypeEmbedding`. Moreover we want that j(c_k(t)) = c_k(r) for every constant.
+of an algebra. An embedding j from t to r consists of one map for each simple type. The maps
+commute with application, preserve and reflect membership, and fix every ordinal below t.
+These are the clauses of `TypeEmbedding`. We require in addition that j(c_k(t)) = c_k(r)
+for each of the specified constants.
 
-Why is this enough, although no formula occurs in the definition? Whenever we want to know that j
-preserves a certain notion, we take this notion as one more constant. If for example the function
-which sends a set A to its complement is a constant, then j(Aᶜ) = j(A)ᶜ for all sets A. The reader
-should note that a constant may be of any finite order. So quantifiers over subsets and over
-functions do no harm.
+The choice of constants matters. For example, to obtain j(Aᶜ) = j(A)ᶜ we include the
+complement operation among the constants. The identity then follows by applying j to the
+value of this operation at A. The same device works for a relation defined by a formula
+with quantifiers over sets or functions. We include the relation itself among the constants
+before choosing the embedding.
 
 The theorem which we need is `exists_typeEmbedding`. For its proof we use the principle for T many
 structures, one for each α < T. The domain of the α-th structure consists of the ordinals below some
@@ -304,8 +304,8 @@ end SimpleType
 
 /-! ### Embeddings
 
-An embedding commutes with application and membership. So it commutes with every function which is
-sent to the corresponding function, and by induction we could show the same for every formula.
+The laws below give j(f(a)) = j(f)(j(a)). They do not by themselves imply elementarity
+for formulas with quantifiers.
 -/
 
 /-- An embedding of the simple types over X at the cardinal t in the simple types over Y at r. -/

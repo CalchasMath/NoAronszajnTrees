@@ -26,10 +26,10 @@ below the index i.
 
 **The idea.** Let us go through the requirements on a place for the runs of length d at t. The first
 one is about the form of W_i, and it has been settled in GlobalIteration/TheIteration. The second
-one is about inverse limits in V^{W_i}. The heights in the row form a sequence of order type d. By
-the results of the preceding parts this is a good sequence in V^{W_i}: neighbours form good pairs,
-and all suprema are good singular cardinals. The next cardinal is a_i (`isGoodSequence`). Therefore
-the inverse limits which occur in a run of length d at t are good up to a_i.
+one concerns inverse limits in V^{W_i}. Let μ be the supremum of the row. Above μ⁺ we use
+the three successive pairs in μ⁺ < ξ_i(0) < ξ_i(1) < ξ_i(2) = a_i. Each is a good pair.
+This proves the upper interval clause of `isGoodSequence`. It follows that the inverse limits
+in a run of length d at t are good up to a_i.
 
 The third requirement is the demanding one. Let k be an index which belongs to a smaller eligible
 cardinal, so that all its cardinals are smaller than t. We need an extension A of B_i which is
@@ -126,9 +126,9 @@ theorem isGoodSingular_supBefore {p : i.Height} (h : IsSuccPrelimit (p : i.Place
 
 /-! ### The good sequence of an index
 
-Let i = (t,d). The heights in the row form a sequence of order type d. This is a good sequence in
-V^{B_i}: successive members form good pairs, suprema are good singular cardinals, and in V^{B_i}
-there are few subsets of the supremum of the whole sequence. The next cardinal is a_i.
+Let i = (t,d) and let μ be the supremum of the row. In V^{B_i} successive heights in the row
+form good pairs, and the suprema at limits are good singular cardinals. The bound on subsets
+of μ and the three good pairs above μ⁺ give the remaining clauses of `IsGoodSequence`.
 -/
 
 /-- Two successive ones of the last heights form a good pair. -/
@@ -148,7 +148,7 @@ theorem succ_sup_lt (n : ℕ) : succ i.sup < (i.prep (i.last n)).ξ :=
 theorem card_row_lt (a : i.Row) : #i.Row < #(i.sizeSet a) :=
   ((mk_ord_toType _).trans_lt i.d_lt).trans (t_lt_card_sizeSet a)
 
-/-- The heights in the row form a good sequence in V^{B_i}, with a_i as the next cardinal. -/
+/-- The row is a good sequence in V^{B_i} with upper endpoint a_i. -/
 theorem isGoodSequence : IsGoodSequence i.CompletionUpTo i.sizeSet i.sup i.length where
   strict _ _ := card_sizeSet_strict
   few := i.card_row_lt

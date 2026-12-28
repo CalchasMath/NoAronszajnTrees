@@ -5,12 +5,12 @@ public import NoAronszajnTests.InsideModels
 /-!
 # Trees in an arbitrary model
 
-In an arbitrary model of `NoAronszajn.ZFC`, possibly ill-founded from outside:
+The following hold in every model of `NoAronszajn.ZFC`, even one ill-founded from outside.
 
-* every node of a tree has a height (`height_exists`);
-* for a `k`-tree, a chain which meets every level is the same as a chain of size at least `k`
-  (`branch_iff_chain`), so both definitions of an Aronszajn tree in the literature agree;
-* `k`-trees exist for every limit ordinal `k`, for instance for every regular cardinal
+* Every node of a tree has a height (`height_exists`).
+* For a cardinal `k`, a `k`-tree has a cofinal branch iff it has a chain of size at least `k`.
+  The downward closure of such a chain meets every level (`branch_iff_chain`).
+* There is a `k`-tree for every limit ordinal `k`, in particular for every regular cardinal
   (`ktree_exists`).
 -/
 

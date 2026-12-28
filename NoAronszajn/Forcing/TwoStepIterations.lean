@@ -16,17 +16,17 @@ is an `Iterations.PosetName C X`. All names for partial orderings will have this
 two-step iteration, whose conditions are the pairs (c, x) (`Iterations.PosetName.TwoStep`). The
 other one is the term forcing: this is the set X, where x ≤ y means that every condition of C forces
 x ≤ y (`Iterations.PosetName.TermForcing`). The idea goes back to Laver. The product of C with the
-term forcing projects to the iteration, and the term forcing is as closed as Q̇ is forced to be. So
-we may often replace an iteration by a product, and products can be reordered and factored at will.
+term forcing projects to the iteration. The closure property below gives directed closure of
+the term forcing, so that one can often work with the product and rearrange its factors.
 
-The main notion of the chapter is directed closure. What does it mean that Q̇ is forced to be
-<κ-directed closed? Our definition is `Iterations.PosetName.IsDirectedClosed κ`. Let fewer than κ
-elements f i of X be given in the ground model, together with a name for a set of indices. Suppose
-it is forced that the elements f i with these indices form a directed set. Then there is one w ∈ X
-which is forced to lie below all of them. We remark that the family f and the lower bound w belong
-to the ground model, and only the set of indices is a name. One would like to allow that the f i are
-names as well. This is a question which has to be answered separately; see
-`Posets.exists_bound_of_names` in Forcing/FullSupportIterations.
+The form of directed closure we need depends on the presentation of Q̇. Fix a ground model
+family (f i : i ∈ I) of elements of X with |I| < κ. Let A be a C-name for a subset of I.
+Suppose the elements f i with i ∈ A are forced to form a directed set. We require a single
+w ∈ X such that every condition which requests f i forces w ≤ f i. In particular the same w
+must work at incompatible conditions (`Iterations.PosetName.IsDirectedClosed`).
+
+For the separate question of bounding a descending sequence of names for elements of X,
+see `Posets.exists_bound_of_names` in Forcing/FullSupportIterations.
 
 The advantage of this property is that it passes to everything which we build. It passes to an
 initial part of the partial ordering over which the name is given, and, for a regular κ, to products
@@ -45,7 +45,7 @@ the lottery preparation, and whatever comes later in an iteration will all be gi
 * `Iterations.PosetName`: a name for a partial ordering of a ground model set.
 * `Iterations.PosetName.TwoStep` and `Iterations.PosetName.TermForcing`: the two-step iteration, and
   the term forcing.
-* `Iterations.PosetName.IsDirectedClosed`: the name is forced to be <κ-directed closed.
+* `Iterations.PosetName.IsDirectedClosed`: uniform directed closure of the presentation.
 * `Iterations.PosetName.IsSymmetric`: the name is a name for an equivalence relation.
 * `Iterations.InitialPart`: C is an initial part of P, as the first factor of an iteration.
 * `Iterations.PosetName.pull` and `Iterations.PosetName.prodName`: a name which is read over a
@@ -56,8 +56,8 @@ the lottery preparation, and whatever comes later in an iteration will all be gi
 
 ## Main results
 
-* `Iterations.PosetName.IsDirectedClosed.fixed`: the term forcing is <κ-directed closed if this is
-  forced for the name.
+* `Iterations.PosetName.IsDirectedClosed.fixed`: uniform directed closure of the presentation
+  implies directed closure of the term forcing.
 * `Iterations.PosetName.supportProd_directedClosed`: for a regular κ directed closure passes to
   products with small support.
 -/
@@ -143,8 +143,8 @@ end
 
 We read `T.le c x y` as "c forces x ≤ y". A name for a set of indices is given by a relation A i p,
 which we read as "p forces that i belongs to the set"; we also say that f i is requested at p.
-`ForcesDirected` says that the requested elements are forced to be directed, and
-`IsDirectedClosed κ` gives a lower bound if there are fewer than κ indices.
+`ForcesDirected` says that the requested elements are forced to be directed.
+`IsDirectedClosed κ` gives one label in X bounding all requests when there are fewer than κ indices.
 -/
 
 namespace Iterations
@@ -190,10 +190,10 @@ extension of p requests an element which it forces to lie below both of them. -/
 def ForcesDirected (f : I → X) (A : I → C → Prop) :=
   ∀ p i j, A i p → A j p → ∃ q ≤ p, ∃ k, A k q ∧ T.le q (f k) (f i) ∧ T.le q (f k) (f j)
 
-/-- Say that the name T is forced to be <κ-directed closed if and only if the following holds. Let
-fewer than κ elements f i of X be given, and a name A for a set of indices, such that the elements
-requested by A are forced to be directed. Then there is one w ∈ X such that p forces w ≤ f i
-whenever p requests f i. Note that the family f and the lower bound w belong to the ground model. -/
+/-- Given fewer than κ labels f i in X, let A specify when each is requested. If the requested
+labels are forced to be directed, there must be one w ∈ X such that p forces w ≤ f i whenever
+p requests f i. The label w may depend on f and A. It must work for every p.
+-/
 def IsDirectedClosed (κ : Cardinal.{u}) :=
   ∀ (I : Type u), #I < κ → ∀ (f : I → X) (A : I → C → Prop), KeptByExtensions A →
     T.ForcesDirected f A → ∃ w, ∀ i p, A i p → T.le p w (f i)
@@ -231,8 +231,8 @@ instance : Preorder T.TermForcing where
 
 variable {T}
 
-/-- If the name T is forced to be <κ-directed closed, then its term forcing is <κ-directed closed.
--/
+/-- The term forcing is <κ-directed closed. Here we apply `IsDirectedClosed` with every label
+in the given family requested at every condition. -/
 theorem IsDirectedClosed.fixed (h : T.IsDirectedClosed κ) : DirectedClosed κ T.TermForcing := by
   intro I _ small f dir
   have act : T.ForcesDirected (fun i ↦ (f i).val) (fun _ _ ↦ True) := by
@@ -598,7 +598,7 @@ def PosetName.ofGround (C X : Type u) [Preorder C] [Preorder X] : PosetName C X 
     obtain ⟨_, _, k⟩ := h c le_rfl
     exact k
 
-/-- If T is forced to be <ξ-directed closed and τ ≤ ξ, then T is forced to be <τ-directed closed. -/
+/-- Uniform directed closure for families of size <ξ suffices for families of size <τ when τ ≤ ξ. -/
 theorem PosetName.IsDirectedClosed.mono {T : PosetName C X} (h : T.IsDirectedClosed ξ) (l : τ ≤ ξ) :
     T.IsDirectedClosed τ :=
   fun I few ↦ h I (few.trans_le l)

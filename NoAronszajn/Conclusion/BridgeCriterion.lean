@@ -61,8 +61,8 @@ open BV CohenByNames
 
 We say that C is good between a and ξ if it is good at every regular cardinal d with a < d ≤ ξ.
 Suppose that C is an extension of A for which the quotient has a small dense set. In this section we
-show that C is good between two cardinals if they form a good pair in V^A, or if they are the first
-member of a good sequence in V^A and the next cardinal of this sequence.
+show that C is good between two cardinals if they form a good pair in V^A, or if they are
+the first member and the upper endpoint of a good sequence in V^A.
 -/
 
 namespace SmallExtensions
@@ -95,7 +95,7 @@ def SmallExtensionsAreGood (B : Type u) [CompleteBooleanAlgebra B] (d ξ : Cardi
   ∀ {C I : Type u} [CompleteBooleanAlgebra C] (K : CompleteLatticeHom B C) (f : I → C),
     IsDenseOver K f → #I < d → SmallExtensions.IsGoodBetween C d ξ
 
-/-- Consider a good sequence in V^B with an uncountable first member ξ₀ and the next cardinal ξ.
+/-- Consider a good sequence in V^B with uncountable first member ξ₀ and upper endpoint ξ.
 Then small extensions of B are good between ξ₀ and ξ. -/
 theorem smallExtensionsAreGood_of_isGoodSequence {B L : Type u} [CompleteBooleanAlgebra B]
     [LinearOrder L] [WellFoundedLT L] {H : L → Type u} (R : IsGoodSequence B H μ ξ) {j : L}

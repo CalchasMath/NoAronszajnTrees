@@ -578,9 +578,15 @@ below a singular cardinal.
 
 ### Preparation and lifting
 
-Fix $p$ and let $\xi=\xi_p$. Denote the earlier forcing and the preparations before $p$
-by $M$, and the preparation at $p$ by $L$. Suppose that $\dot Q$ is a name over $M*L$ for
-a forcing of size less than $T$ directed closed for families of size less than $\xi$.
+Fix $p$ and let $\xi=\xi_p$. Write $M$ for the earlier forcing together with the
+preparations before $p$, and $L$ for the preparation at $p$. Present $\dot Q$ over
+$M*L$ by fewer than $T$ names. We use the following [form of directed closure](../NoAronszajn/Forcing/TwoStepIterations.lean#L193-L199).
+Fix a ground model family $(\dot q_i:i\in I)$ of these names with $|I|<\xi$ and a name
+$\dot A$ for a subset of $I$. If $\{\dot q_i:i\in\dot A\}$ is forced to be directed,
+there must be a single name $\dot q$ in the presentation such that
+$r\Vdash\dot q\leq\dot q_i$ whenever $r\Vdash i\in\dot A$.
+In particular, the same $\dot q$ must work at incompatible conditions.
+
 Choose the ground model measure so that $j(f)(\xi)$ is large enough for $\dot Q$.
 At stage $\xi$ of $j(L)$ the preceding generic includes the generic for $L$.
 Choose the forcing named by $\dot Q$ in the lottery and take a lower bound
